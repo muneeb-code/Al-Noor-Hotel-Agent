@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al Noor Grand Hotel &amp; Suites — Chatbot</title>
+    <meta name="description" content="Chat with the Al Noor Grand Hotel &amp; Suites booking assistant in Riyadh for room availability, reservations, hotel info, and pricing." />
+    <meta property="og:title" content="Al Noor Grand Hotel &amp; Suites — Chatbot" />
+    <meta property="og:description" content="Five-star hotel concierge chatbot powered by n8n and MCP." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="./index.html" class="brand-link" aria-label="Al Noor Grand Hotel &amp; Suites home">
+          <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3L20.2 10.6L28.5 12.1L22.5 18.2L23.8 26.6L16 22.7L8.2 26.6L9.5 18.2L3.5 12.1L11.8 10.6L16 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="16" cy="15.8" r="3" fill="currentColor" />
+          </svg>
+          <span class="brand-name" data-hotel-name>Al Noor Grand Hotel &amp; Suites</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./index.html" class="nav-link">MCP Services</a>
+          <a href="./chat.html" class="nav-link is-active" aria-current="page">Chatbot</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="chat-page-main chat-backdrop-page">
+      <div class="chat-layout">
+        <!-- Main Chat Window -->
+        <section class="chat-shell fade-in" aria-label="Hotel booking assistant chat">
+          <div class="chat-header chat-header-photo">
+            <img
+              src="./src/assets/images/hero_hotel_lobby_1797760995170.jpg"
+              alt=""
+              class="chat-header-bg-img"
+              aria-hidden="true"
+              referrerpolicy="no-referrer"
+            />
+            <div class="chat-identity">
+              <div class="chat-avatar" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M16 4L19.8 11.2L27.6 12.4L21.9 18L23.2 25.8L16 22.1L8.8 25.8L10.1 18L4.4 12.4L12.2 11.2L16 4Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+                  <circle cx="16" cy="15.6" r="2.6" fill="currentColor" />
+                </svg>
+              </div>
+              <div class="chat-title-wrap">
+                <h1 class="chat-title">Al Noor Assistant</h1>
+                <div class="chat-status">
+                  <span class="online-dot" aria-hidden="true"></span>
+                  <span>Online</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="new-chat-btn" class="btn btn-ghost-light btn-sm" aria-label="Start a new chat conversation">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              <span>New chat</span>
+            </button>
+          </div>
+
+          <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+          <div class="chat-composer">
+            <form id="chat-form" class="composer-form" novalidate>
+              <label for="chat-input" class="sr-only">Message Al Noor Assistant</label>
+              <textarea
+                id="chat-input"
+                class="composer-input"
+                rows="1"
+                placeholder="Ask about rooms, rates, bookings, or hotel policies…"
+                aria-label="Type your message"
+              ></textarea>
+              <button type="submit" id="send-btn" class="btn btn-gold" aria-label="Send message">
+                <span>Send</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z" />
+                  <path d="M22 2 11 13" />
+                </svg>
+              </button>
+            </form>
+            <div class="composer-hint">
+              <span>Press Enter to send · Shift+Enter for a new line</span>
+              <span id="session-indicator" class="tabular"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Collapsible Side Panel -->
+        <aside class="chat-side-wrapper" aria-label="Assistant capabilities">
+          <button
+            type="button"
+            id="side-toggle-btn"
+            class="side-toggle-btn"
+            aria-expanded="false"
+            aria-controls="chat-side-panel"
+          >
+            <span>What I can help with</span>
+            <svg class="side-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+
+          <div id="chat-side-panel" class="chat-side-panel is-collapsed fade-in">
+            <div class="side-hotel-media">
+              <img
+                src="./src/assets/images/hotel_exterior_night_1797760998010.jpg"
+                alt="Al Noor Grand Hotel &amp; Suites illuminated entrance courtyard in Riyadh"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+              <span class="side-hotel-caption">Riyadh · Five-Star Concierge</span>
+            </div>
+            <h2 class="side-panel-title">What I can help with</h2>
+            <p class="side-panel-intro">
+              Our Riyadh concierge assistant connects directly to hotel tools to help you in real time.
+            </p>
+            <ul class="help-list">
+              <li>
+                <svg class="help-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 4v16" /><path d="M2 8h18a2 2 0 0 1 2 2v10" /><path d="M2 17h20" /><path d="M6 8v9" />
+                </svg>
+                <span>Room availability</span>
+              </li>
+              <li>
+                <svg class="help-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="8" y="2" width="8" height="4" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                </svg>
+                <span>Bookings</span>
+              </li>
+              <li>
+                <svg class="help-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+                <span>Hotel info</span>
+              </li>
+              <li>
+                <svg class="help-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="2" width="16" height="20" rx="2" /><line x1="8" y1="6" x2="16" y2="6" /><line x1="8" y1="14" x2="16" y2="14" />
+                </svg>
+                <span>Price calculations</span>
+              </li>
+              <li>
+                <svg class="help-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                <span>Other hotels &amp; services</span>
+              </li>
+              <li>
+                <svg class="help-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>Confirmation emails</span>
+              </li>
+            </ul>
+            <p class="side-panel-footer">
+              Curious which tools power these replies? View the <a href="./index.html">MCP Services</a> dashboard.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand" data-hotel-name>Al Noor Grand Hotel &amp; Suites</span>
+        <span class="footer-powered">Powered by n8n + MCP</span>
+      </div>
+    </footer>
+
+    <script src="./config.js"></script>
+    <script src="./chat.js"></script>
+  </body>
+</html>

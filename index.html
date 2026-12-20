@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al Noor Grand Hotel &amp; Suites — MCP Services</title>
+    <meta name="description" content="Explore the MCP Services and connected tools powering the Al Noor Grand Hotel &amp; Suites AI booking assistant in Riyadh." />
+    <meta property="og:title" content="Al Noor Grand Hotel &amp; Suites — MCP Services" />
+    <meta property="og:description" content="Connected MCP server tools for room availability, bookings, hotel knowledge, guest communication, and search." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="./index.html" class="brand-link" aria-label="Al Noor Grand Hotel &amp; Suites home">
+          <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3L20.2 10.6L28.5 12.1L22.5 18.2L23.8 26.6L16 22.7L8.2 26.6L9.5 18.2L3.5 12.1L11.8 10.6L16 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="16" cy="15.8" r="3" fill="currentColor" />
+          </svg>
+          <span class="brand-name" data-hotel-name>Al Noor Grand Hotel &amp; Suites</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./index.html" class="nav-link is-active" aria-current="page">MCP Services</a>
+          <a href="./chat.html" class="nav-link">Chatbot</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero hero-with-photo" aria-labelledby="hero-title">
+      <div class="hero-photo-layer" aria-hidden="true">
+        <img
+          src="./src/assets/images/hero_hotel_lobby_1797760995170.jpg"
+          alt="Grand marble lobby atrium at Al Noor Grand Hotel &amp; Suites in Riyadh at twilight"
+          class="hero-bg-img"
+          referrerpolicy="no-referrer"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-grid fade-in">
+          <div class="hero-inner">
+            <p class="hero-kicker">Riyadh · Five-Star Hospitality</p>
+            <h1 id="hero-title" class="hero-title">MCP Services</h1>
+            <p class="hero-subtitle">
+              Explore the connected tools behind the hotel AI assistant. From live room inventory
+              and booking records to curated hotel knowledge, pricing calculations, and guest
+              confirmation emails, these MCP services power every concierge conversation.
+            </p>
+            <div class="hero-actions">
+              <a href="./chat.html" class="btn btn-gold">
+                Open Chatbot
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m13 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#tools-catalog" class="btn btn-ghost-light">Browse Tools</a>
+            </div>
+          </div>
+
+          <aside class="hero-flow-card" aria-label="How MCP tools work with the concierge assistant">
+            <h2 class="hero-flow-heading">How It Works</h2>
+            <ol class="hero-flow-steps">
+              <li class="hero-flow-step">
+                <span class="flow-step-num" aria-hidden="true">01</span>
+                <div class="flow-step-body">
+                  <span class="flow-step-title">Guest Inquiry</span>
+                  <span class="flow-step-desc">Sent from the Chatbot page to your n8n webhook.</span>
+                </div>
+              </li>
+              <li class="hero-flow-step">
+                <span class="flow-step-num" aria-hidden="true">02</span>
+                <div class="flow-step-body">
+                  <span class="flow-step-title">AI Agent &amp; Memory</span>
+                  <span class="flow-step-desc">Understands intent while keeping conversation context.</span>
+                </div>
+              </li>
+              <li class="hero-flow-step">
+                <span class="flow-step-num" aria-hidden="true">03</span>
+                <div class="flow-step-body">
+                  <span class="flow-step-title">MCP Tool Routing</span>
+                  <span class="flow-step-desc">Invokes the right hotel tool from the 10-tool catalog.</span>
+                </div>
+              </li>
+              <li class="hero-flow-step">
+                <span class="flow-step-num" aria-hidden="true">04</span>
+                <div class="flow-step-body">
+                  <span class="flow-step-title">Concierge Response</span>
+                  <span class="flow-step-desc">Returns clear room info, quotes, or booking confirmations.</span>
+                </div>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <main class="container dashboard-main">
+      <!-- Connection Card & Summary Strip -->
+      <section class="connection-card fade-in" aria-labelledby="connection-title">
+        <div class="connection-top">
+          <div>
+            <div class="connection-heading">
+              <h2 id="connection-title" class="connection-title">MCP Server Connection</h2>
+              <span class="status-badge is-configured" role="status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Configured</span>
+              </span>
+            </div>
+            <p class="connection-meta">
+              MCP endpoint configured for the hotel AI agent workflow.
+            </p>
+          </div>
+        </div>
+
+        <div class="connection-url-row">
+          <div class="url-block">
+            <span class="url-label">Server URL</span>
+            <span id="mcp-url-display" class="url-value"></span>
+          </div>
+          <button type="button" id="copy-url-btn" class="btn btn-outline btn-sm" aria-label="Copy MCP server URL">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span id="copy-url-label">Copy</span>
+          </button>
+        </div>
+
+        <div class="overview-strip" aria-label="Configured tool summary">
+          <div class="overview-stat">
+            <span class="overview-value" id="stat-total">10</span>
+            <span class="overview-label">Configured tools</span>
+          </div>
+          <div class="overview-stat">
+            <span class="overview-value" id="stat-categories">5</span>
+            <span class="overview-label">Service categories</span>
+          </div>
+          <div class="overview-stat">
+            <span class="overview-value" id="stat-readonly">3</span>
+            <span class="overview-label">Read-only data sheets</span>
+          </div>
+          <div class="overview-stat">
+            <span class="overview-value" id="stat-actions">2</span>
+            <span class="overview-label">Guest communication tools</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tools Catalog -->
+      <section id="tools-catalog" class="tools-section" aria-labelledby="tools-heading">
+        <div class="tools-summary">
+          <h2 id="tools-heading" class="tools-heading">Connected Tools</h2>
+          <p id="tools-count-label" class="tools-count-label tabular">Showing 10 tools</p>
+        </div>
+
+        <div class="tools-toolbar">
+          <div id="category-filters" class="filter-group" role="tablist" aria-label="Filter tools by category"></div>
+
+          <div class="toolbar-right">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <label for="tool-search" class="sr-only">Search tools</label>
+              <input
+                type="search"
+                id="tool-search"
+                class="search-input"
+                placeholder="Search tools by name or description…"
+                autocomplete="off"
+              />
+              <button type="button" id="search-clear" class="search-clear hidden" aria-label="Clear search">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="view-toggle" role="group" aria-label="Switch tool layout">
+              <button type="button" id="view-grid-btn" class="view-btn is-active" aria-label="Grid view" aria-pressed="true" title="Grid view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <rect x="14" y="14" width="7" height="7" rx="1" />
+                </svg>
+              </button>
+              <button type="button" id="view-list-btn" class="view-btn" aria-label="List view" aria-pressed="false" title="List view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6" />
+                  <line x1="8" y1="12" x2="21" y2="12" />
+                  <line x1="8" y1="18" x2="21" y2="18" />
+                  <line x1="3" y1="6" x2="3.01" y2="6" />
+                  <line x1="3" y1="12" x2="3.01" y2="12" />
+                  <line x1="3" y1="18" x2="3.01" y2="18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tools-grid" class="tools-grid" aria-live="polite"></div>
+
+        <p class="tools-note">
+          Tools are executed by the AI agent inside n8n.
+        </p>
+      </section>
+
+      <!-- Luxury Hospitality Gallery -->
+      <section class="gallery-section" aria-labelledby="gallery-title">
+        <div class="gallery-header">
+          <p class="gallery-kicker">Inside Al Noor Grand</p>
+          <h2 id="gallery-title" class="gallery-title">Signature Experiences in Riyadh</h2>
+          <p class="gallery-subtitle">
+            Every suite, dining lounge, pool terrace, and spa offering is backed by our connected
+            knowledge and inventory tools so guests receive immediate, accurate guidance.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <a href="./chat.html" class="gallery-card">
+            <div class="gallery-media">
+              <img
+                src="./src/assets/images/suite_royal_1797760995741.jpg"
+                alt="Royal Suite bedroom with deep navy velvet accents and Riyadh skyline view"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="gallery-body">
+              <h3 class="gallery-card-title">Royal Suites &amp; Rooms</h3>
+              <p class="gallery-card-desc">Skyline views, tailored comfort, and instant availability checks.</p>
+            </div>
+          </a>
+
+          <a href="./chat.html" class="gallery-card">
+            <div class="gallery-media">
+              <img
+                src="./src/assets/images/dining_lounge_1797760994254.jpg"
+                alt="Fine dining restaurant and lounge with marble tables and glowing brass lamps"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="gallery-body">
+              <h3 class="gallery-card-title">Fine Dining &amp; Lounges</h3>
+              <p class="gallery-card-desc">Curated meal plans, candlelit evenings, and pricing calculations.</p>
+            </div>
+          </a>
+
+          <a href="./chat.html" class="gallery-card">
+            <div class="gallery-media">
+              <img
+                src="./src/assets/images/pool_rooftop_1797760995310.jpg"
+                alt="Rooftop infinity pool overlooking the Riyadh skyline at blue hour dusk"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="gallery-body">
+              <h3 class="gallery-card-title">Rooftop Infinity Pool</h3>
+              <p class="gallery-card-desc">Lantern-lit cabanas overlooking the Riyadh skyline at dusk.</p>
+            </div>
+          </a>
+
+          <a href="./chat.html" class="gallery-card">
+            <div class="gallery-media">
+              <img
+                src="./src/assets/images/spa_sanctuary_1797760995744.jpg"
+                alt="Serene limestone spa sanctuary with warm arches and indoor plunge pool"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="gallery-body">
+              <h3 class="gallery-card-title">Wellness Sanctuary</h3>
+              <p class="gallery-card-desc">Limestone thermal arches and quiet restorative spa retreats.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Closing Callout With Exterior Night Photo -->
+      <section class="cta-banner cta-banner-photo" aria-labelledby="cta-title">
+        <div class="cta-banner-bg" aria-hidden="true">
+          <img
+            src="./src/assets/images/hotel_exterior_night_1797760998010.jpg"
+            alt="Illuminated courtyard entrance of Al Noor Grand Hotel &amp; Suites at night"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+          <div class="cta-banner-scrim"></div>
+        </div>
+        <div class="cta-banner-copy">
+          <h2 id="cta-title" class="cta-banner-title">See these tools in action</h2>
+          <p class="cta-banner-text">
+            Start a conversation with Al Noor Assistant to check room availability, review hotel
+            policies, calculate stay costs, or manage a booking request.
+          </p>
+        </div>
+        <a href="./chat.html" class="btn btn-gold">
+          Start Chatting
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m13 5 7 7-7 7" />
+          </svg>
+        </a>
+      </section>
+    </main>
+
+    <!-- Read-Only Tool Details Modal -->
+    <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+      <div class="modal-panel detail-modal-panel">
+        <div class="modal-header">
+          <div class="detail-modal-head-left">
+            <div id="detail-modal-icon" class="tool-icon-wrap" aria-hidden="true"></div>
+            <div>
+              <h2 id="detail-modal-title" class="modal-title"></h2>
+              <p id="detail-modal-subtitle" class="modal-subtitle"></p>
+            </div>
+          </div>
+          <button type="button" id="detail-close-btn" class="modal-close" aria-label="Close details">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div id="detail-meta-row" class="detail-meta-row"></div>
+
+          <div class="detail-section">
+            <h3 class="detail-section-title">How the assistant uses this tool</h3>
+            <p id="detail-usage" class="detail-copy"></p>
+          </div>
+
+          <div class="detail-section">
+            <h3 class="detail-section-title">Example guest prompts</h3>
+            <ul id="detail-prompts" class="prompt-list"></ul>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="detail-close-footer-btn" class="btn btn-outline btn-sm">Close</button>
+          <a href="./chat.html" class="btn btn-gold btn-sm">
+            Ask in Chatbot
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m13 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand" data-hotel-name>Al Noor Grand Hotel &amp; Suites</span>
+        <span class="footer-powered">Powered by n8n + MCP</span>
+      </div>
+    </footer>
+
+    <script src="./config.js"></script>
+    <script src="./mcp.js"></script>
+  </body>
+</html>

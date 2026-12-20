@@ -1,0 +1,6 @@
+{
+  "name": "Al Noor Grand Hotel & Suites",
+  "description": "Two-page luxury hotel website featuring an MCP Services dashboard and an n8n-powered Hotel Booking Chatbot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
